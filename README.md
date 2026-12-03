@@ -1,143 +1,63 @@
 # memo+
 
-> **A local-first, privacy-focused note & document scanner for Android.**
-> Capture thoughts like flowing cards, scan paper and IDs with on-device OCR, and find any word inside any image — all offline, no account, no telemetry.
+> **本地优先、隐私优先的安卓笔记与文档扫描 App。**
+> 想法像卡片一样随手记下，纸质文件和证件用本机 OCR 扫描，图片里的任何文字都能搜到——全程离线，无需账号，没有遥测。
 
-memo+ is an open-source Android app that combines three proven open-source building blocks into one privacy-first tool. It is derived from **[MemoFlow](https://github.com/hzc073/memoflow)** (GPL-3.0) and adds offline document scanning and beautiful, shareable card themes.
+memo+ 是一款开源安卓应用，把三个成熟的开源项目整合成一个隐私优先的工具：基于 **[MemoFlow](https://github.com/hzc073/memoflow)**（GPL-3.0）的笔记基底，加入离线文档扫描和精美的可分享卡片主题。
 
 <p align="center">
-  <img src="./docs/images/auto_tag_demo.png" width="80%" alt="memo+ auto-tags a scanned ID card offline">
+  <img src="./docs/images/auto_tag_demo.png" width="80%" alt="memo+ 离线自动为扫描的证件打标签">
 </p>
 
-<p align="center"><sub>Scan a document and memo+ tags it by type — offline, no cloud. Card theme inspired by Smartisan Notes (design from <a href="https://github.com/zhaoolee/notes">zhaoolee/notes</a>)</sub></p>
+<p align="center"><sub>扫描纸质文件后 memo+ 自动按类型打标签——离线完成，不上传云端。卡片主题灵感来自锤子便签（设计来自 <a href="https://github.com/zhaoolee/notes">zhaoolee/notes</a>）</sub></p>
 
 ---
 
-## Why memo+
+## 为什么选 memo+
 
-The biggest trap with note apps is **you can store it, but you can't find it again** — especially paper: IDs, contracts, receipts, manuals. You photograph them, they vanish into a black hole. memo+ fixes three things:
+笔记 App 最大的坑是**存得进、搜不到**——尤其是纸质资料：证件、合同、发票、说明书。拍完照就进了黑洞。memo+ 解决三件事：
 
-### 1. Words trapped inside images → offline OCR full-text search
-A receipt or ID saved as a photo is invisible to search in most note apps. memo+ runs **ML Kit on-device OCR**: scans are recognized locally and **the text goes straight into a full-text index**, so a keyword finds the sentence inside the picture.
+### 1. 图片里的文字搜不到 → 离线 OCR 全文检索
+大多数笔记 App 里，拍成照片的收据和身份证对搜索是不可见的。memo+ 使用 **ML Kit 端侧 OCR**：扫描件在本机识别，**文字直接进入全文索引**，搜一个关键词就能命中图片里的那句话。
 
-> This is a *paid* feature in Evernote. Here it's free and **100% offline** — images never leave your device.
+> 这是印象笔记的付费功能，这里免费且 **100% 离线**——图片从不离开你的设备。
 
-### 2. Scanned documents turn into a mess → a real scan engine
-Photographs or imported images go through a document-scanning pipeline adapted from **OpenScan**: auto edge detection → perspective correction → scanner color filters → saved as a note attachment, **entirely offline**.
+### 2. 证件档案存进去就乱 → 真正的扫描引擎
+照片或导入的图片会经过改编自 **OpenScan** 的文档扫描流程：自动边缘检测 → 透视校正 → 扫描仪色彩滤镜 → 保存为笔记附件，**全程离线**。
 
-- Full-page detection (skips cropping when the image is already a clean page)
-- Batch re-scan and in-page rotation
-- Rotation takes effect instantly (reloaded via a fresh widget key)
+- 满页智能判定（本身已经是干净页面时跳过裁剪）
+- 批量重扫与页内旋转
+- 旋转立即生效（用全新的 widget key 重新加载）
 
-### 3. Notes look ugly when shared → elegant shareable cards
-Plain-text screenshots look cheap. memo+ renders a note as a **themed, shareable paper card** inspired by Smartisan Notes:
+### 3. 笔记不好看、分享很丑 → 精美的可分享卡片
+纯文本截图很廉价。memo+ 把笔记渲染成**锤子便签风格的主题纸卡**：
 
-- Multiple built-in themes (warm paper, night memo, light/dark memo…)
-- **Beautify preview inside the editor and reader** — no need to export to see the result
-- One-tap PNG export to share
+- 多套内置主题（暖白纸感、深夜便签、浅色/深色备忘录…）
+- **编辑页和阅读页内直接美化预览**——不用导出就能看到效果
+- 一键导出 PNG 分享
 
-> Card theme & layout are adapted from the open-source reimplementation **[zhaoolee/notes](https://github.com/zhaoolee/notes)** (Smartisan Notes).
-
----
-
-## Features
-
-- 🛡️ **Privacy-first & fully offline** — no account, no telemetry. Everything (OCR, indexing, scanning) happens on your device.
-- 🔍 **Offline OCR full-text search** — find any text inside any scanned image, no cloud needed.
-- 📸 **Document & ID scanner** — edge detection, perspective correction, color filters, batch re-scan, in-page rotation.
-- 🏷️ **Automatic document-type tagging** — each scan is recognized by type (ID card, passport, driver licence, business licence, invoice, receipt, bank card…) and tagged automatically using **offline OCR-text rules** (checksums, credit-code patterns, machine-readable zones). No cloud needed; find every licence by its type tag.
-- 🎨 **Beautiful shareable cards** — themed paper cards with one-tap PNG export.
-- ☁️ **You control your sync** — optional sync to a **self-hosted Memos server** you run, or **encrypted WebDAV backup**. Nothing is sent to us.
-- 🌐 **7 languages** — 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Português.
-- 🌗 **Light & dark themes.**
-- 💻 **Flutter / Dart** — modern, cross-platform codebase (Android is the released target; desktop builds live in source).
+> 卡片主题与布局改编自开源实现 **[zhaoolee/notes](https://github.com/zhaoolee/notes)**（锤子便签）。
 
 ---
 
-## Auto document-type tagging
+## 功能特性
 
-When you scan a paper document, memo+ works out what it is and files it under a **type tag** — no manual sorting, and **fully offline**. The recogniser (`lib/core/scan_document_kind.dart`) is pure pattern matching over the OCR text, so it needs no model download and nothing leaves your device. An optional on-device AI (`ai_scan_metadata_service.dart`) can also propose a title and tags, but it reuses the *same* tag vocabulary, so the same card lands under the same tag whether your device read it offline or asked the model.
-
-It currently names **15 common document types**:
-
-| Tag (English) | 标签 (中文) | Recognised offline by |
-| --- | --- | --- |
-| `passport` | 护照 | machine-readable zone (MRZ) or booklet wording |
-| `id-card` | 身份证 | an 18-digit ID number that passes the **GB 11643 checksum**, plus ID-label structure |
-| `driving-licence` | 驾照 | "机动车驾驶证" / "准驾车型" wording |
-| `vehicle-registration` | 行驶证 | "行驶证" / "车辆识别代号" wording |
-| `residence-permit` | 居住证 | "居住证" / "暂住登记" wording |
-| `travel-permit` | 通行证 | "往来港澳通行证" / "台胞证" wording |
-| `social-security` | 社保卡 | "社会保障卡" / "医保卡" wording |
-| `business-licence` | 营业执照 | "营业执照" wording **or** a Unified Social Credit Code |
-| `invoice` | 发票 | "发票" wording **or** ≥3 invoice labels (纳税人识别号, 价税合计…) |
-| `receipt` | 收据 | "收据" / "收款收据" wording |
-| `till-receipt` | 小票 | "收银" / "结账单" / "谢谢惠顾" wording **or** ≥2 POS labels |
-| `bank-card` | 银行卡 | "银联" / "信用卡" wording **or** ≥2 card labels |
-| `boarding-pass` | 登机牌 | "登机牌" / "boarding pass" wording |
-| `ticket` | 车票 | "火车票" / "高铁" wording **or** ≥2 train labels |
-| `business-card` | 名片 | a short, contact-heavy page (≥3 of phone / email / @ / 公司…) |
-
-Each recognised page also pulls a **subject** when legible — the card holder's name (ID / licence), the passport name read from its MRZ, or the company printed on a business licence — and uses it in the memo title, e.g. `身份证 · 张三`. Searching for `身份证` (or `id-card`) then finds the document whether your device recognised it offline or via the AI.
-
-## Privacy & offline
-
-memo+ is built around *local-first*:
-
-- No account, no sign-up, no analytics, no network calls unless you explicitly enable sync/backup.
-- All OCR and indexing run on-device via ML Kit.
-- Sync/backup, if enabled, goes only to infrastructure **you** provide (your Memos server or your WebDAV). There is no memo+ cloud.
-
-## Download & update
-
-Get the latest APK (Android, arm64) from the [Releases](releases) page.
-
-Inside the app, **Settings → About → Check for updates** reads `latest.json` from this repo's Releases and prompts you when a new version is available. To publish, upload `latest.json` (plus its per-language copies `latest.<locale>.json`) together with the APK as Release assets; `releases/latest/download/` always points to the newest version.
-
-## Built on open source
-
-| Project | License | What it contributes |
-| --- | --- | --- |
-| [MemoFlow](https://github.com/hzc073/memoflow) | GPL-3.0 | **App foundation**: capture, tags, collections, review — memo+ is a derivative work |
-| [OpenScan](https://github.com/ethereal-developers/OpenScan) | BSD-3-Clause | **Document scanning**: edge detection / perspective correction / color filters |
-| [zhaoolee/notes](https://github.com/zhaoolee/notes) | Apache-2.0 | **Card theme & layout** (Smartisan Notes) |
-| Google **ML Kit** | — | On-device OCR |
-
-Full third-party component list (libcaesium, image_gallery_saver, phosphor_flutter, Readability.js, …) is in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
-
-## Roadmap
-
-- [ ] Broader document-type coverage and finer sub-categories (the offline classifier already tags 15 common types)
-- [ ] Broader offline OCR language models (balanced against app size)
-- [ ] F-Droid build
-- [ ] Polished desktop (Windows / macOS / Linux) releases
-
-## License
-
-memo+ is a derivative of MemoFlow and is released under **GPL-3.0**. See [LICENSE](./LICENSE).
-
-Redistribution must follow GPL-3.0: keep upstream copyright notices, mark your modifications, and provide corresponding source. This repository *is* the corresponding source.
+- 🛡️ **隐私优先、完全离线**——无账号、无遥测，OCR、索引、扫描全在本机完成。
+- 🔍 **离线 OCR 全文检索**——任何扫描图片里的文字都能搜到，不需要云端。
+- 📸 **文档与证件扫描**——边缘检测、透视校正、色彩滤镜、批量重扫、页内旋转。
+- 🏷️ **离线自动分类打标签**——扫描件按 OCR 文本结构（身份证 GB11643 校验和、统一社会信用代码、护照机读区等）自动识别为 15 类常见证件票据并打上标签，按类型即可检索。
+- 🎨 **精美的可分享卡片**——多套主题纸卡，一键导出 PNG。
+- ✏️ **高频编辑键置顶 + 长按图标快捷菜单**——扫描和 #标签排在工具栏最前；安卓长按桌面图标可直接选「记一笔」或「搜索」。
+- ☁️ **同步由你掌控**——可选同步到你自建的 **Memos 服务器**，或**加密 WebDAV 备份**。什么都不发给我们。
+- 🌐 **7 种语言**——简体中文、繁體中文、English、日本語、한국어、Deutsch、Português。
+- 🌗 **明暗主题**
+- 💻 **Flutter / Dart**——现代化跨平台代码库（Android 是正式发布目标，桌面版源码在内）。
 
 ---
 
-## 简体中文
+## 离线自动分类打标签
 
-memo+ 是一款**本地优先、隐私优先**的安卓笔记客户端，把三个开源项目缝合成一个工具：基于 [MemoFlow](https://github.com/hzc073/memoflow)（GPL-3.0）的笔记基底，加入离线文档扫描与锤子便签风格的卡片主题。
-
-**它解决什么**：笔记 App 最大的坑是「存得进、搜不到」，尤其纸质资料（证件、合同、发票、说明书）拍完就进了黑洞。
-
-- **图片里的文字搜不到 → 离线 OCR 全文检索**：内置 ML Kit 离线识别，扫描件文字直接进入全文索引，搜关键词即可命中图片内文字（印象笔记的付费功能，这里免费且全程离线）。
-- **证件档案存进去就乱 → 真实扫描引擎**（改编自 OpenScan）：自动边界检测、透视校正、扫描仪滤镜、满页智能判定、批量重扫、页内旋转，全程离线。
-- **分不清是什么 → 离线自动分类打标签**：扫描件按 OCR 文本结构（身份证号 GB11643 校验和、统一社会信用代码、护照机读区等）自动识别为 15 类常见证件票据（身份证、护照、驾照、营业执照、发票、收据、银行卡…），并打上对应短标签，按类型即可检索。全程离线，无需联网。
-- **笔记不好看、分享很丑 → 锤子便签风格卡片**：多套主题（暖白纸感、深夜便签、深浅色），编辑器/阅读页内可直接「美化预览」，一键导出 PNG。
-
-**隐私与离线**：无账号、无遥测；OCR、索引、扫描全部在本机完成。同步/备份（可选）只连你自己的基础设施——自建 Memos 服务器或加密 WebDAV，没有 memo+ 云端。
-
-**下载**：[Releases](releases) 页面获取最新 APK（Android，arm64）。应用内「设置 → 关于 → 检查更新」会读取本仓库 Releases 的 `latest.json` 提示新版本。
-
-**自动文档分类（离线）**
-
-扫描纸质文档时，memo+ 会自动判断它是什么，并打上对应的**类型标签**，无需手动整理，且**全程离线**。识别器（`lib/core/scan_document_kind.dart`）是对 OCR 文本做纯模式匹配，无需下载模型、文字不出本机。可选的本地 AI（`ai_scan_metadata_service.dart`）也能生成标题与标签，但它复用**同一套标签词表**，所以同一张证件无论离线识别还是 AI 识别，都会落到同一个标签下。
+扫描纸质文档时，memo+ 会自动判断它是什么并打上对应的**类型标签**，无需手动整理，且**全程离线**。识别器（`lib/core/scan_document_kind.dart`）对 OCR 文本做纯模式匹配，无需下载模型、文字不出本机。可选的端侧 AI（`ai_scan_metadata_service.dart`）也能生成标题与标签，但复用**同一套标签词表**——同一张证件无论离线识别还是 AI 识别，都会落到同一个标签下。
 
 目前已能识别 **15 类常见证件票据**：
 
@@ -159,6 +79,50 @@ memo+ 是一款**本地优先、隐私优先**的安卓笔记客户端，把三�
 | 车票 | `ticket` | "火车票" / "高铁" 字样 **或** ≥2 个车票特征 |
 | 名片 | `business-card` | 短小且联系信息密集的页面（电话 / 邮箱 / @ / 公司… ≥3 个） |
 
-被识别的页面还会在可读时提取**主体**——持卡人姓名（身份证 / 驾照）、护照机读区里的姓名、或营业执照上的公司名——并写进备忘录标题，例如 `身份证 · 张三`。搜索 `身份证`（或 `id-card`）即可找到该证件，无论它是离线识别还是 AI 识别的。
+被识别的页面还会在可读时提取**主体**——持卡人姓名（身份证 / 驾照）、护照机读区里的姓名、或营业执照上的公司名——并写进备忘录标题，例如 `身份证 · 张三`。搜索 `身份证`（或 `id-card`）即可找到该证件。
 
-**许可证**：基于 MemoFlow 衍生，依 GPL-3.0 发布。分发须保留上游版权、标明修改并提供对应源码（本仓库即对应源码）。
+## 隐私与离线
+
+memo+ 围绕 *local-first*（本地优先）构建：
+
+- 无账号、无注册、无分析、除非你明确开启同步/备份，否则不发起网络请求。
+- 所有 OCR 与索引都通过 ML Kit 在本机运行。
+- 同步/备份（可选）只连**你自己**的基础设施——你的 Memos 服务器或 WebDAV，不存在 memo+ 云端。
+
+## 下载与更新
+
+从 [Releases](releases) 页面获取最新 APK（Android，arm64）。
+
+应用内「**设置 → 关于 → 检查更新**」会读取本仓库 Releases 里的 `latest.json`，有新版本时提示你。发布时把 `latest.json`（以及各语言副本 `latest.<locale>.json`）和 APK 一起上传为 Release 资产；`releases/latest/download/` 始终指向最新版本。
+
+## 基于开源
+
+| 项目 | 许可证 | 贡献 |
+| --- | --- | --- |
+| [MemoFlow](https://github.com/hzc073/memoflow) | GPL-3.0 | **应用基底**：记录、标签、合集、回顾——memo+ 是其衍生作品 |
+| [OpenScan](https://github.com/ethereal-developers/OpenScan) | BSD-3-Clause | **文档扫描**：边缘检测 / 透视校正 / 色彩滤镜 |
+| [zhaoolee/notes](https://github.com/zhaoolee/notes) | Apache-2.0 | **卡片主题与布局**（锤子便签） |
+| Google **ML Kit** | — | 端侧 OCR |
+
+完整第三方组件清单（libcaesium、image_gallery_saver、phosphor_flutter、Readability.js…）见 [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md)。
+
+## 路线图
+
+- [ ] 覆盖更多文档类型、细化子类别（离线分类器已支持 15 类）
+- [ ] 更多离线 OCR 语言模型（与包体积权衡）
+- [ ] F-Droid 构建
+- [ ] 桌面端（Windows / macOS / Linux）正式发布
+
+## 许可证
+
+memo+ 是 MemoFlow 的衍生作品，依 **GPL-3.0** 发布，见 [LICENSE](./LICENSE)。
+
+再分发须遵守 GPL-3.0：保留上游版权声明、标明修改并提供对应源码。本仓库即对应源码。
+
+---
+
+## English
+
+memo+ is a local-first, privacy-focused note & document scanner for Android. It is derived from [MemoFlow](https://github.com/hzc073/memoflow) (GPL-3.0) and adds offline document scanning (via [OpenScan](https://github.com/ethereal-developers/OpenScan)), on-device OCR full-text search, automatic offline document-type tagging (15 types), and beautiful shareable cards inspired by [zhaoolee/notes](https://github.com/zhaoolee/notes).
+
+No account, no telemetry, no cloud — OCR, indexing and scanning all run on your device. Optional sync goes only to your own Memos server or encrypted WebDAV. Available in 7 languages. Get the latest APK from [Releases](releases); check for updates inside the app via Settings → About. Released under GPL-3.0; this repository is the corresponding source.
